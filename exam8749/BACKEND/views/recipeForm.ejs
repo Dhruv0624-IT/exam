@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <title>New Recipe</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <%- include('navbar') %>
+    <main class="container">
+      <h1>Submit a Recipe</h1>
+      <form method="post" action="/recipes/new">
+        <label>Title<br><input name="title" required></label>
+        <label>Description<br><textarea name="description"></textarea></label>
+        <label>Ingredients (comma separated)<br><input name="ingredients"></label>
+        <label>Instructions<br><textarea name="instructions"></textarea></label>
+        <label>Cuisine<br><input name="cuisine"></label>
+        <label>Prep time (minutes)<br><input name="prepTime" type="number"></label>
+        <label>Cook time (minutes)<br><input name="cookTime" type="number"></label>
+        <button type="submit">Create</button>
+      </form>
+    </main>
+  </body>
+</html>

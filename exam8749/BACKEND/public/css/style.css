@@ -1,0 +1,35 @@
+:root{
+  --bg:#fff8f2;
+  --accent:#c94f11;
+  --muted:#6b4f3a;
+  --card:#fffdf9;
+}
+body{background:var(--bg);color:var(--muted);font-family:Segoe UI, Roboto, Arial, sans-serif;margin:0}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:linear-gradient(90deg,#fff 0%,#fffefc 100%);border-bottom:1px solid rgba(0,0,0,0.05)}
+.brand a{font-weight:700;color:var(--accent);text-decoration:none;font-size:1.2rem}
+.nav nav a{margin-left:12px;color:var(--muted);text-decoration:none}
+.container{max-width:1000px;margin:28px auto;padding:0 12px}
+.auth-wrapper{display:flex;justify-content:center;margin-top:28px}
+.auth-card{background:var(--card);padding:28px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,0.06);width:360px}
+.auth-card h1{margin:0 0 12px;color:var(--accent);font-size:1.4rem}
+.auth-card form{display:flex;flex-direction:column}
+.auth-card label{font-size:0.9rem;color:var(--muted);margin-bottom:8px}
+.auth-card input, .auth-card textarea{padding:10px;border-radius:8px;border:1px solid #eee;background:transparent}
+.auth-card .form-row{margin-bottom:12px}
+.password-field{position:relative}
+.toggle-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;font-size:1.05rem;cursor:pointer}
+.auth-card .actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.auth-card .actions .btn{padding:10px 14px}
+.helper{font-size:0.9rem;color:#8b6b54}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);padding:14px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
+.card h2{margin:0 0 6px}
+.meta{color:#8b6b54;font-size:0.9rem}
+.btn{display:inline-block;padding:8px 12px;background:var(--accent);color:#fff;border-radius:6px;text-decoration:none;border:none}
+.btn.danger{background:#b02a14}
+.detail{background:var(--card);padding:18px;border-radius:8px}
+form label{display:block;margin:10px 0}
+input,textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #e6dcd6}
+.comments{list-style:none;padding:0}
+.comments li{background:#fff;padding:8px;border-radius:6px;margin-bottom:6px}
+.inline{display:inline}

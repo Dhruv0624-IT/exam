@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <title>All Recipes</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <%- include('navbar') %>
+    <main class="container">
+      <h1>All Recipes</h1>
+      <div class="grid">
+        <% recipes.forEach(function(r){ %>
+          <article class="card">
+            <h2><a href="/recipes/<%= r._id %>"><%= r.title %></a></h2>
+            <p class="meta">By <%= r.author ? r.author.username : 'Unknown' %></p>
+            <p><%= r.description ? r.description.substring(0,150) : '' %></p>
+          </article>
+        <% }) %>
+      </div>
+    </main>
+  </body>
+</html>

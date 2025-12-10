@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Recipes</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <%- include('navbar') %>
+    <main class="container">
+      <h1>My Recipes</h1>
+      <a class="btn" href="/recipes/new">Create New Recipe</a>
+      <div class="grid">
+        <% recipes.forEach(function(r){ %>
+          <article class="card">
+            <h2><a href="/recipes/<%= r._id %>"><%= r.title %></a></h2>
+            <form method="post" action="/recipes/<%= r._id %>/delete" onsubmit="return confirm('Delete?')">
+              <button class="btn danger">Delete</button>
+            </form>
+          </article>
+        <% }) %>
+      </div>
+    </main>
+  </body>
+</html>

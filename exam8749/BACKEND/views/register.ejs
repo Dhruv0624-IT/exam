@@ -1,0 +1,33 @@
+<html>
+  <head>
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <%- include('navbar') %>
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h1>Create an account</h1>
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div style="background:#ffe8e3;padding:8px;border-radius:6px;margin-bottom:10px;color:#8b2b11"><%= error %></div>
+        <% } %>
+        <form method="post" action="/auth/register">
+          <div class="form-row">
+            <label for="username">Username</label>
+            <input id="username" name="username" required autocomplete="username" value="<%= typeof username !== 'undefined' ? username : '' %>">
+          </div>
+          <div class="form-row password-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required autocomplete="new-password">
+            <button type="button" class="toggle-btn" onclick="togglePassword('password', this)">👁</button>
+          </div>
+          <div class="actions">
+            <div class="helper">Already have an account? <a href="/auth/login">Login</a></div>
+            <button class="btn" type="submit">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

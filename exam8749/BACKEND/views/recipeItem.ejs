@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= recipe.title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <%- include('navbar') %>
+    <main class="container">
+      <article class="detail">
+        <h1><%= recipe.title %></h1>
+        <p class="meta">By <%= recipe.author ? recipe.author.username : 'Unknown' %></p>
+        <section class="meta-grid">
+          <div><strong>Cuisine:</strong> <%= recipe.cuisine || '—' %></div>
+          <div><strong>Prep:</strong> <%= recipe.prepTime || '—' %> min</div>
+          <div><strong>Cook:</strong> <%= recipe.cookTime || '—' %> min</div>
+        </section>
+        <h3>Ingredients</h3>
+        <ul>
+          <% (recipe.ingredients || []).forEach(i=>{ %>
+            <li><%= i %></li>
+          <% }) %>
+        </ul>
+        <h3>Instructions</h3>
+        <p><%= recipe.instructions %></p>
+        <h3>Comments</h3>
+        <ul class="comments">
+          <% (recipe.comments || []).forEach(function(c){ %>
+            <li><strong><%= c.author ? c.author.username : 'User' %></strong>: <%= c.content %></li>
+          <% }) %>
+        </ul>
+
+        <% if (user) { %>
+          <form method="post" action="/recipes/<%= recipe._id %>/comments">
+            <label>Add a comment<br><textarea name="content" required></textarea></label>
+            <button type="submit">Post Comment</button>
+          </form>
+        <% } else { %>
+          <p><a href="/auth/login">Log in</a> to add a comment.</p>
+        <% } %>
+      </article>
+    </main>
+  </body>
+</html>

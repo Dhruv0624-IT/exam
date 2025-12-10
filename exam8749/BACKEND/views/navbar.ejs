@@ -1,0 +1,16 @@
+<header class="nav">
+  <div class="brand">
+    <a href="/">CookShare</a>
+  </div>
+  <nav>
+    <a href="/">All Recipes</a>
+    <% if (user) { %>
+      <a href="/recipes/mine">My Recipes</a>
+      <a href="/recipes/new">Submit Recipe</a>
+      <form class="inline" method="post" action="/auth/logout"><button type="submit">Sign Out</button></form>
+    <% } else { %>
+      <a href="/auth/login">Login</a>
+      <a href="/auth/register">Register</a>
+    <% } %>
+  </nav>
+</header>
